@@ -18,6 +18,7 @@ export interface AuthMethods {
   bot_username: string | null;
   // absent on older backends
   email_required?: boolean;
+  password?: boolean;
 }
 
 export interface CaptchaConfig {
@@ -100,6 +101,25 @@ export const authApi = {
       login,
       password,
       ...withLegal(legal),
+    }),
+  password: (email: string, password: string, legal?: string) =>
+    apiPost<AccessToken, object>("/auth/password", {
+      email,
+      password,
+      ...withLegal(legal),
+    }),
+  passwordForgot: (login: string) =>
+    apiPost<null, object>("/auth/password/forgot", { login }),
+  passwordReset: (login: string, code: string, newPassword: string) =>
+    apiPost<null, object>("/auth/password/reset", {
+      login,
+      code,
+      new_password: newPassword,
+    }),
+  passwordChange: (currentPassword: string, newPassword: string) =>
+    apiPost<null, object>("/auth/password/change", {
+      current_password: currentPassword,
+      new_password: newPassword,
     }),
   logout: () => apiPost<null, object>("/auth/logout", {}, undefined, true),
 };

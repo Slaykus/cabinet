@@ -6,6 +6,7 @@
   "nav": {
     "subscription": "Home",
     "purchase": "Buy",
+    "devices": "Devices",
     "referral": "Invite",
     "partner": "Partners",
     "gift": "Gift",
@@ -29,6 +30,7 @@
   "pages": {
     "subscription": "Home",
     "purchase": "Buy subscription",
+    "devices": "Devices & add-ons",
     "referral": "Invite",
     "partner": "Partner program",
     "gift": "Gift a subscription",
@@ -76,6 +78,14 @@
     "emailRequired": "Enter your email",
     "emailInvalid": "Enter a valid email address",
     "sendCode": "Continue",
+    "passwordPlaceholder": "Password",
+    "passwordSignIn": "Sign in with password",
+    "forgotPassword": "Forgot password?",
+    "sendResetCode": "Send reset code",
+    "resetCodePlaceholder": "Code from email",
+    "newPasswordPlaceholder": "New password",
+    "resetPassword": "Reset password",
+    "backToSignIn": "Back to sign in",
     "codeSent": "Enter the 6-digit confirmation code sent to {{email}}",
     "verify": "Sign in",
     "resend": "Send again",
@@ -559,6 +569,13 @@
     "empty": "No messages yet. Describe your issue — support replies here.",
     "placeholder": "Your message…",
     "send": "Send"
+  },
+  "devices": {
+    "current": "Current subscription",
+    "limit": "device limit",
+    "empty": "No devices yet",
+    "noSub": "No active subscription — buy one first",
+    "buy": "Buy add-on"
   },
   "gift": {
     "plan": "Plan",

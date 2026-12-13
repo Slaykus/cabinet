@@ -4,6 +4,7 @@ import { GuestOnly, RequireAuth, Root, ShellIfSignedIn } from "@app/guards";
 import {
   BotSignInPage,
   ConnectPage,
+  DevicesPage,
   GiftClaimPage,
   GiftPage,
   InvitedPage,
@@ -94,6 +95,7 @@ export const router = createBrowserRouter([
           { path: "gift", element: <GiftPage /> },
           { path: "gift/:token", element: <GiftClaimPage /> },
           { path: "support", element: <SupportPage /> },
+          { path: "devices", element: <DevicesPage /> },
           { path: "profile", element: <ProfilePage /> },
           { path: "profile/payments", element: <PaymentsPage /> },
         ],

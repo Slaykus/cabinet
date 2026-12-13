@@ -8,6 +8,7 @@ import { LegalNotice } from "@entities/legal/LegalNotice";
 import { authApi, completeLogin, useAuthMethodsQuery } from "@features/auth/api";
 import { EmailLogin } from "@features/auth/ui/EmailLogin";
 import { OAuthButtons } from "@features/auth/ui/OAuthButtons";
+import { PasswordLogin } from "@features/auth/ui/PasswordLogin";
 import { TelegramBotLogin } from "@features/auth/ui/TelegramBotLogin";
 import { getErrorMessage } from "@shared/api/http";
 import { wasSessionExpired } from "@shared/api/tokens";
@@ -53,9 +54,9 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
       </>
     );
   }
-  const { oauth, email, telegram_deeplink, telegram_webapp, bot_username, captcha } = methods.data;
+  const { oauth, email, telegram_deeplink, telegram_webapp, bot_username, captcha, password } = methods.data;
   // no way in: no title inviting to sign in, only the lines saying so
-  if (!oauth.length && !email && !telegram_deeplink) {
+  if (!oauth.length && !email && !telegram_deeplink && !password) {
     // Mini App only: the bot is the way in
     if (telegram_webapp && bot_username) {
       return (
@@ -96,6 +97,10 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
         <LabeledDivider className="w-full">{t("auth.or")}</LabeledDivider>
       )}
       {email && <EmailLogin captcha={captcha ?? null} />}
+      {password && (oauth.length > 0 || telegram_deeplink || email) && (
+        <LabeledDivider className="w-full">{t("auth.or")}</LabeledDivider>
+      )}
+      {password && <PasswordLogin />}
       {/* what signing in accepts: under the ways in, gone with them */}
       <LegalNotice kinds={["USER_AGREEMENT", "PRIVACY_POLICY"]} message="loginNotice" />
     </>
