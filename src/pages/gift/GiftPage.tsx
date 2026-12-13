@@ -48,7 +48,7 @@ export function GiftPage() {
           {gift.data?.paid && code.data?.code && (
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium">{t("gift.code")}</p>
-              <CopyLinkField value={code.data.code} />
+              <CopyLinkField url={code.data.code} />
               <p className="text-muted-foreground text-sm">{t("gift.shareHint")}</p>
             </div>
           )}
