@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { apiGet, apiPost } from "@shared/api/http";
+import { apiGet, apiGetBlob, apiPost, apiUpload } from "@shared/api/http";
 
 export interface ChatMessage {
   id: number;
@@ -45,5 +45,32 @@ export function useSendMessage() {
       qc.invalidateQueries({ queryKey: ["support", "messages"] });
       qc.invalidateQueries({ queryKey: ["support", "ticket"] });
     },
+  });
+}
+
+export function useUploadFile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (file: File) => {
+      const form = new FormData();
+      form.append("file", file);
+      return apiUpload<ChatMessage>("/support/upload", form);
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["support", "messages"] });
+      qc.invalidateQueries({ queryKey: ["support", "ticket"] });
+    },
+  });
+}
+
+/** the rewritten file_url is a browser path (/api/...); strip the base for the authorized fetch */
+export function useFileBlob(fileUrl: string | null | undefined) {
+  const path = fileUrl ? fileUrl.replace(/^\/api/, "") : null;
+  return useQuery({
+    queryKey: ["support", "file", path],
+    queryFn: ({ signal }) => apiGetBlob(path as string, signal),
+    enabled: !!path,
+    retry: false,
+    staleTime: 5 * 60 * 1000,
   });
 }

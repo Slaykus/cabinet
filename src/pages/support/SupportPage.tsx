@@ -1,19 +1,44 @@
-import { Headphones, Send } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Headphones, Paperclip, Send } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useMessagesQuery, useSendMessage, useTicketStatusQuery } from "@entities/support/api";
+import {
+  useFileBlob,
+  useMessagesQuery,
+  useSendMessage,
+  useTicketStatusQuery,
+  useUploadFile,
+  type ChatMessage,
+} from "@entities/support/api";
 import { getErrorMessage } from "@shared/api/http";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { PageHeader } from "@widgets/page-header/PageHeader";
+
+function Attachment({ fileUrl, name }: { fileUrl: string; name: string }) {
+  const blob = useFileBlob(fileUrl);
+  const url = useMemo(() => (blob.data ? URL.createObjectURL(blob.data) : null), [blob.data]);
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
+
+  if (!url) return <span className="text-xs opacity-70">{name}…</span>;
+  const isImage = /\.(jpe?g|png|gif|webp)$/i.test(fileUrl);
+  return isImage ? (
+    <img src={url} alt={name} className="max-h-48 rounded-xl" />
+  ) : (
+    <a href={url} download={name} className="underline underline-offset-2">
+      {name}
+    </a>
+  );
+}
 
 export function SupportPage() {
   const { t } = useTranslation();
   const messages = useMessagesQuery();
   const ticket = useTicketStatusQuery();
   const send = useSendMessage();
+  const upload = useUploadFile();
   const [text, setText] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
@@ -26,6 +51,14 @@ export function SupportPage() {
     if (!value || send.isPending) return;
     send.mutate(value, { onSuccess: () => setText("") });
   };
+
+  const onFile = (file: File | undefined) => {
+    if (!file || upload.isPending) return;
+    upload.mutate(file);
+  };
+
+  const renderBody = (m: ChatMessage) =>
+    m.file_url ? <Attachment fileUrl={m.file_url} name={m.text ?? "file"} /> : m.text;
 
   return (
     <>
@@ -55,12 +88,30 @@ export function SupportPage() {
                   : "bg-input self-start"
               }`}
             >
-              {m.text}
+              {renderBody(m)}
             </div>
           ))}
           <div ref={bottom} />
         </div>
         <div className="flex gap-2">
+          <input
+            ref={fileInput}
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              onFile(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => fileInput.current?.click()}
+            disabled={upload.isPending}
+            className="bg-input border-border disabled:opacity-40 rounded-2xl border px-3"
+            aria-label={t("supportChat.attach")}
+          >
+            <Paperclip size={16} />
+          </button>
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -79,6 +130,9 @@ export function SupportPage() {
         </div>
         {send.isError && (
           <p className="text-error text-sm">{getErrorMessage(send.error, t("supportChat.send"))}</p>
+        )}
+        {upload.isError && (
+          <p className="text-error text-sm">{getErrorMessage(upload.error, t("supportChat.attach"))}</p>
         )}
       </div>
     </>

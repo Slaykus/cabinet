@@ -568,7 +568,8 @@
     "typing": "typing…",
     "empty": "No messages yet. Describe your issue — support replies here.",
     "placeholder": "Your message…",
-    "send": "Send"
+    "send": "Send",
+    "attach": "Attach a file"
   },
   "devices": {
     "current": "Current subscription",

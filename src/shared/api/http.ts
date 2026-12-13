@@ -178,6 +178,16 @@ export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   return request<T>(path, { signal });
 }
 
+/** binary body (an attachment): authorized fetch returning a Blob, for object URLs */
+export async function apiGetBlob(path: string, signal?: AbortSignal): Promise<Blob> {
+  const response = await authorizedFetch(path, { signal });
+  if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null);
+    throw errorFor(response, body);
+  }
+  return response.blob();
+}
+
 /** keepalive: the request outlives the page, for one fired right before a reload or close. */
 export function apiPost<T, B>(path: string, body: B, signal?: AbortSignal, keepalive = false): Promise<T> {
   return request<T>(path, {
@@ -187,6 +197,11 @@ export function apiPost<T, B>(path: string, body: B, signal?: AbortSignal, keepa
     signal,
     keepalive,
   });
+}
+
+/** multipart: no Content-Type header, the browser sets it with the boundary */
+export function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+  return request<T>(path, { method: "POST", body: formData });
 }
 
 export function apiPatch<T, B>(path: string, body: B): Promise<T> {
