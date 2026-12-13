@@ -563,6 +563,7 @@
     "PURCHASE_DISCOUNT": "{{count}}% off will apply to your next purchase"
   },
   "supportChat": {
+    "title": "Support chat",
     "ticket": "Ticket",
     "newTicket": "New request — write a message",
     "typing": "typing…",
@@ -576,15 +577,25 @@
     "limit": "device limit",
     "empty": "No devices yet",
     "noSub": "No active subscription — buy one first",
-    "buy": "Buy add-on"
+    "buy": "Buy add-on",
+    "buyShort": "Add-ons",
+    "none": "No add-ons configured yet",
+    "addDevices": "+{{count}} devices",
+    "addTraffic": "+{{count}} GB traffic",
+    "resetTraffic": "Reset traffic"
   },
   "gift": {
     "plan": "Plan",
     "duration": "Term",
     "days": "days",
+    "devicesShort": "devices",
+    "unlimited": "unlimited",
     "gateway": "Payment method",
     "message": "Message to recipient",
+    "messagePlaceholder": "A few warm words… (optional)",
     "create": "Gift it",
+    "createdTitle": "Gift created",
+    "from": "From",
     "pay": "Pay for the gift",
     "waitPaid": "Waiting for payment…",
     "code": "Gift code",

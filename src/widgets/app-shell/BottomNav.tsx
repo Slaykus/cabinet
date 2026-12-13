@@ -1,4 +1,4 @@
-import { Headset, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,7 +6,6 @@ import { NavLink, useMatch, useResolvedPath } from "react-router";
 
 import { PILL_SPRING } from "@shared/lib/motion";
 import { useNavItems } from "@widgets/app-shell/nav-items";
-import { useSupport } from "@widgets/support/use-support";
 
 // the panel's mobile header bar: the frame's glass, floating over the page
 const GLASS = "border border-glass-border bg-surface/50 shadow-2xl backdrop-blur-[28px] backdrop-saturate-150";
@@ -66,30 +65,6 @@ function NavTab({ label, to, end, icon: Icon, labeled }: TabProps) {
   );
 }
 
-function SupportTab({ support, labeled }: { support: ReturnType<typeof useSupport>; labeled: boolean }) {
-  const { t } = useTranslation();
-  // nowhere to send anyone: no tab
-  if (!support.available) return null;
-  return (
-    <>
-      {/* in the same layout pass as the tabs: it slides over as they resize */}
-      <motion.div layout transition={PILL_SPRING} className={TAB_SLOT}>
-        <button type="button" onClick={support.open} className={`${TAB} text-muted-foreground`}>
-          <motion.span layout="position" transition={PILL_SPRING} className="flex shrink-0">
-            <Headset className="size-[22px]" strokeWidth={2.25} />
-          </motion.span>
-          {labeled && (
-            <motion.span layout="position" className={`${LABEL} pl-1.5`}>
-              {t("help.support")}
-            </motion.span>
-          )}
-        </button>
-      </motion.div>
-      {support.dialog}
-    </>
-  );
-}
-
 // inputs that bring up no keyboard
 const NO_KEYBOARD_INPUTS = new Set(["checkbox", "radio", "button", "submit", "reset", "range", "color", "file", "image"]);
 
@@ -120,9 +95,7 @@ function useKeyboardOpen(): boolean {
 export function BottomNav({ hidden }: { hidden: boolean }) {
   const { t } = useTranslation();
   const navItems = useNavItems();
-  const support = useSupport();
   const labels = navItems.map(({ key }) => t(`nav.${key}`));
-  if (support.available) labels.push(t("help.support"));
 
   const barRef = useRef<HTMLDivElement>(null);
   const probeRef = useRef<HTMLDivElement>(null);
@@ -161,7 +134,6 @@ export function BottomNav({ hidden }: { hidden: boolean }) {
         {navItems.map(({ key, to, end, icon }) => (
           <NavTab key={key} label={t(`nav.${key}`)} to={to} end={end} icon={icon} labeled={labeled} />
         ))}
-        <SupportTab support={support} labeled={labeled} />
       </div>
     </nav>
   );

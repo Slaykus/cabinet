@@ -1,8 +1,9 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
+import { useAddonsQuery } from "@entities/addon/api";
 import { useCabinetSettingsQuery } from "@entities/shop/api";
 import {
   useDeleteAllDevices,
@@ -25,6 +26,7 @@ import { Skeleton } from "@shared/ui/Skeleton";
 import { FormError } from "@shared/ui/FormError";
 import { Ripple } from "@shared/ui/Ripple";
 
+import { AddonDialog } from "./AddonDialog";
 import { DeviceDialog } from "./DeviceDialog";
 
 // the platform is what the client reports, so matched loosely
@@ -58,6 +60,8 @@ export function DevicesCard({ subscription, canConnect }: { subscription: OwnSub
   const deleteAll = useDeleteAllDevices();
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [opened, setOpened] = useState<Device | null>(null);
+  const [addonOpen, setAddonOpen] = useState(false);
+  const addons = useAddonsQuery();
   // the cooldown is checked against the mount time, the button wakes once the card mounts again
   const [now] = useState(Date.now);
 
@@ -101,11 +105,19 @@ export function DevicesCard({ subscription, canConnect }: { subscription: OwnSub
             ? t("home.devicesTitleUnlimited", { used: items.length })
             : t("home.devicesTitle", { used: items.length, limit: maxDevices })}
         </h3>
-        {settings.data?.device_all_reset_enabled && items.length > 1 && (
-          <Button variant="glass" disabled={!!resetFrom} onClick={() => ask({ kind: "all" })}>
-            {resetFrom ? t("home.deleteAllFrom", { time: formatDateTime(resetFrom, i18n.language) }) : t("home.deleteAll")}
-          </Button>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {(addons.data?.items.length ?? 0) > 0 && (
+            <Button variant="glass" onClick={() => setAddonOpen(true)}>
+              <ShoppingCart className="size-4" />
+              {t("devices.buyShort")}
+            </Button>
+          )}
+          {settings.data?.device_all_reset_enabled && items.length > 1 && (
+            <Button variant="glass" disabled={!!resetFrom} onClick={() => ask({ kind: "all" })}>
+              {resetFrom ? t("home.deleteAllFrom", { time: formatDateTime(resetFrom, i18n.language) }) : t("home.deleteAll")}
+            </Button>
+          )}
+        </div>
       </div>
 
       <EventList className="mt-2">
@@ -151,6 +163,8 @@ export function DevicesCard({ subscription, canConnect }: { subscription: OwnSub
             t("errors.generic"),
             failed === deleteAll ? "home.deleteAllCooldown" : "home.deleteCooldown",
           )}</FormError>}
+
+      <AddonDialog open={addonOpen} onClose={() => setAddonOpen(false)} subscription={subscription} />
 
       <DeviceDialog
         device={opened}

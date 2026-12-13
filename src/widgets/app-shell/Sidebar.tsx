@@ -1,4 +1,4 @@
-import { ChevronsLeft, ChevronsRight, Gift, Headset, Info, type LucideIcon } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, Gift, Info, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -15,7 +15,6 @@ import { toggleSidebarCollapsed, useSidebarCollapsed } from "@shared/lib/sidebar
 import { MotionLink } from "@shared/ui/MotionLink";
 import { useNavItems } from "@widgets/app-shell/nav-items";
 import { InfoDialog } from "@widgets/info/InfoDialog";
-import { useSupport } from "@widgets/support/use-support";
 import { Ripple } from "@shared/ui/Ripple";
 
 // only while the program runs and the user has a link to share; the referral page already leads with it
@@ -134,8 +133,6 @@ export function Sidebar() {
   const navItems = useNavItems();
   const brand = useBrandName();
   const [infoOpen, setInfoOpen] = useState(false);
-  const support = useSupport();
-  const hasSupport = support.available;
   const hasDocuments = useHasLegalDocuments();
   const collapsed = useSidebarCollapsed();
   const [hint, setHint] = useState<Hint | null>(null);
@@ -195,20 +192,14 @@ export function Sidebar() {
 
       <div className="mt-auto flex flex-col gap-3.5">
         <InviteCard />
-        {/* nowhere to send anyone, nothing published: no button; neither, no footer */}
-        {(hasSupport || hasDocuments) && (
+        {/* nothing published: no button; neither, no footer */}
+        {hasDocuments && (
           <div className="flex flex-col gap-0.5 border-t border-border pt-3.5">
-            {hasSupport && (
-              <FooterButton icon={Headset} label={t("help.support")} onClick={support.open} onHint={onHint} />
-            )}
-            {hasDocuments && (
-              <FooterButton icon={Info} label={t("help.info")} onClick={() => setInfoOpen(true)} onHint={onHint} />
-            )}
+            <FooterButton icon={Info} label={t("help.info")} onClick={() => setInfoOpen(true)} onHint={onHint} />
           </div>
         )}
       </div>
       <InfoDialog open={infoOpen} onClose={() => setInfoOpen(false)} />
-      {support.dialog}
     </aside>
   );
 }

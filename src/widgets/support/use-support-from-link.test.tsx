@@ -5,24 +5,17 @@ import { expect, it, vi } from "vitest";
 
 import { useSupportFromLink } from "./use-support";
 
-const settings = vi.hoisted(() => ({ links: { telegram: null as string | null, web: null as string | null }, pending: false }));
+const settings = vi.hoisted(() => ({ pending: false }));
 vi.mock("@entities/shop/api", () => ({
-  useSupportLinks: () => settings.links,
   useCabinetSettingsQuery: () => ({ isPending: settings.pending }),
 }));
-vi.mock("./SupportDialog", () => ({ SupportDialog: ({ open }: { open: boolean }) => open && <i id="dialog" /> }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 function Page() {
-  const dialog = useSupportFromLink();
+  useSupportFromLink();
   const { pathname, search } = useLocation();
-  return (
-    <>
-      <b id="loc">{pathname + search}</b>
-      {dialog}
-    </>
-  );
+  return <b id="loc">{pathname + search}</b>;
 }
 
 async function visit(url: string) {
@@ -39,18 +32,14 @@ async function visit(url: string) {
   return { container, done: () => act(() => root.unmount()) };
 }
 
-it("?support=1 opens the dialog and strips the param", async () => {
-  settings.links = { telegram: "https://t.me/x", web: null };
+it("?support=1 goes to the chat and strips the param", async () => {
   const { container, done } = await visit("/subscription?support=1&a=2");
-  expect(container.querySelector("#dialog")).not.toBeNull();
-  expect(container.querySelector("#loc")!.textContent).toBe("/subscription?a=2");
+  expect(container.querySelector("#loc")!.textContent).toBe("/support?a=2");
   done();
 });
 
-it("without support configured the param is stripped and no dialog shows", async () => {
-  settings.links = { telegram: null, web: null };
-  const { container, done } = await visit("/?support=1");
-  expect(container.querySelector("#dialog")).toBeNull();
+it("without the param nothing navigates", async () => {
+  const { container, done } = await visit("/");
   expect(container.querySelector("#loc")!.textContent).toBe("/");
   done();
 });
