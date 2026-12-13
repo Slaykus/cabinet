@@ -39,7 +39,10 @@ export function SupportPage() {
           {ticket.data?.ai_typing && <span className="text-primary">{t("supportChat.typing")}</span>}
         </div>
         <div className="bg-surface flex max-h-[50vh] flex-col gap-2 overflow-y-auto rounded-2xl p-3">
-          {!messages.data && <Skeleton className="h-24 w-full" />}
+          {!messages.data && !messages.isError && <Skeleton className="h-24 w-full" />}
+          {messages.isError && (
+            <p className="text-muted-foreground text-sm">{t("supportChat.empty")}</p>
+          )}
           {messages.data?.length === 0 && (
             <p className="text-muted-foreground text-sm">{t("supportChat.empty")}</p>
           )}
