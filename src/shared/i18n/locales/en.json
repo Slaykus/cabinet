@@ -7,6 +7,7 @@
     "subscription": "Home",
     "purchase": "Buy",
     "referral": "Invite",
+    "partner": "Partners",
     "profile": "Profile"
   },
   "help": {
@@ -27,6 +28,7 @@
     "subscription": "Home",
     "purchase": "Buy subscription",
     "referral": "Invite",
+    "partner": "Partner program",
     "profile": "Profile",
     "invited": "Invited",
     "payments": "Payment history",
@@ -544,6 +546,27 @@
     "SUBSCRIPTION_other": "You've got a subscription for {{count}} days",
     "PERSONAL_DISCOUNT": "Your permanent discount is now {{count}}%",
     "PURCHASE_DISCOUNT": "{{count}}% off will apply to your next purchase"
+  },
+  "partner": {
+    "title": "Partner program",
+    "notPartner": "You are not a partner yet. Partner terms are granted by the administration.",
+    "rate": "Your rate",
+    "holdDays": "Hold, days",
+    "minPayout": "Min payout",
+    "pending": "On hold",
+    "available": "Available",
+    "paid": "Paid out",
+    "total": "Total accrued",
+    "paymentsCount": "Accruals",
+    "earnings": "Accruals",
+    "payouts": "Payouts",
+    "requestPayout": "Request payout",
+    "payoutRequested": "Request sent",
+    "payoutDetails": "Payout details",
+    "save": "Save",
+    "saved": "Saved",
+    "empty": "Nothing yet",
+    "belowMin": "Available amount is below the minimum payout"
   },
   "referral": {
     "title": "Invite friends",
