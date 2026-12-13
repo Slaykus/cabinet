@@ -39,6 +39,11 @@ function timeOf(ts: string): string {
   return isNaN(d.getTime()) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
+/** the support bot prefixes stored file text with "[TYPE]: "; show just the name */
+function fileName(text: string | null): string {
+  return (text ?? "file").replace(/^\[[A-Z]+\]:\s*/, "");
+}
+
 function Bubble({ m }: { m: ChatMessage }) {
   const me = useMeQuery();
   const mine = m.sender === "user";
@@ -57,7 +62,7 @@ function Bubble({ m }: { m: ChatMessage }) {
               : "bg-surface text-foreground rounded-bl-md"
           }`}
         >
-          {m.file_url ? <Attachment fileUrl={m.file_url} name={m.text ?? "file"} /> : m.text}
+          {m.file_url ? <Attachment fileUrl={m.file_url} name={fileName(m.text)} /> : m.text}
         </div>
         <span className="px-1 text-[11px] text-muted-foreground">{timeOf(m.timestamp)}</span>
       </div>
