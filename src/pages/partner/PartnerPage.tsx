@@ -25,7 +25,7 @@ export function PartnerPage() {
     return (
       <>
         {header}
-        <ErrorCard message={t("partner.notPartner")} />
+        <ErrorCard text={t("partner.notPartner")} onRetry={() => overview.refetch()} />
       </>
     );
   }
@@ -82,7 +82,7 @@ export function PartnerPage() {
             <p className="text-muted-foreground text-sm">{t("partner.belowMin")}</p>
           )}
           {requestPayout.isError && (
-            <p className="text-error text-sm">{getErrorMessage(requestPayout.error)}</p>
+            <p className="text-error text-sm">{getErrorMessage(requestPayout.error, t("partner.requestPayout"))}</p>
           )}
         </div>
 
