@@ -9,6 +9,7 @@
     "referral": "Invite",
     "partner": "Partners",
     "gift": "Gift",
+    "support": "Support",
     "profile": "Profile"
   },
   "help": {
@@ -32,6 +33,7 @@
     "partner": "Partner program",
     "gift": "Gift a subscription",
     "giftClaim": "Claim gift",
+    "support": "Support",
     "profile": "Profile",
     "invited": "Invited",
     "payments": "Payment history",
@@ -549,6 +551,14 @@
     "SUBSCRIPTION_other": "You've got a subscription for {{count}} days",
     "PERSONAL_DISCOUNT": "Your permanent discount is now {{count}}%",
     "PURCHASE_DISCOUNT": "{{count}}% off will apply to your next purchase"
+  },
+  "supportChat": {
+    "ticket": "Ticket",
+    "newTicket": "New request — write a message",
+    "typing": "typing…",
+    "empty": "No messages yet. Describe your issue — support replies here.",
+    "placeholder": "Your message…",
+    "send": "Send"
   },
   "gift": {
     "plan": "Plan",

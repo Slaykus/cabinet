@@ -22,6 +22,7 @@ import {
   ReferralPage,
   ReviewSignInPage,
   SubscriptionPage,
+  SupportPage,
   UnsubscribePage,
 } from "@app/lazy-pages";
 import { RouteErrorPage } from "@pages/route-error/RouteErrorPage";
@@ -92,6 +93,7 @@ export const router = createBrowserRouter([
           { path: "partner", element: <PartnerPage /> },
           { path: "gift", element: <GiftPage /> },
           { path: "gift/:token", element: <GiftClaimPage /> },
+          { path: "support", element: <SupportPage /> },
           { path: "profile", element: <ProfilePage /> },
           { path: "profile/payments", element: <PaymentsPage /> },
         ],

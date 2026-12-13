@@ -1,4 +1,4 @@
-import { CircleUser, Gift, Handshake, House, ShoppingCart, UserPlus } from "lucide-react";
+import { CircleUser, Gift, Handshake, Headphones, House, ShoppingCart, UserPlus } from "lucide-react";
 import { createContext, useContext, useLayoutEffect } from "react";
 
 import { useReferralQuery } from "@entities/referral/api";
@@ -9,6 +9,7 @@ export const NAV_ITEMS = [
   { key: "referral", to: "/invite", end: false, icon: UserPlus },
   { key: "partner", to: "/partner", end: false, icon: Handshake },
   { key: "gift", to: "/gift", end: false, icon: Gift },
+  { key: "support", to: "/support", end: false, icon: Headphones },
   { key: "profile", to: "/profile", end: false, icon: CircleUser },
 ] as const;
 
