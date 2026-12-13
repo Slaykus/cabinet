@@ -8,6 +8,7 @@
     "purchase": "Buy",
     "referral": "Invite",
     "partner": "Partners",
+    "gift": "Gift",
     "profile": "Profile"
   },
   "help": {
@@ -29,6 +30,8 @@
     "purchase": "Buy subscription",
     "referral": "Invite",
     "partner": "Partner program",
+    "gift": "Gift a subscription",
+    "giftClaim": "Claim gift",
     "profile": "Profile",
     "invited": "Invited",
     "payments": "Payment history",
@@ -546,6 +549,22 @@
     "SUBSCRIPTION_other": "You've got a subscription for {{count}} days",
     "PERSONAL_DISCOUNT": "Your permanent discount is now {{count}}%",
     "PURCHASE_DISCOUNT": "{{count}}% off will apply to your next purchase"
+  },
+  "gift": {
+    "plan": "Plan",
+    "duration": "Term",
+    "days": "days",
+    "gateway": "Payment method",
+    "message": "Message to recipient",
+    "create": "Gift it",
+    "pay": "Pay for the gift",
+    "waitPaid": "Waiting for payment…",
+    "code": "Gift code",
+    "shareHint": "Share the code with the recipient — they redeem it in the cabinet.",
+    "claim": "Claim gift",
+    "claimed": "Gift claimed!",
+    "alreadyClaimed": "Gift already claimed",
+    "notFound": "Gift not found"
   },
   "partner": {
     "title": "Partner program",

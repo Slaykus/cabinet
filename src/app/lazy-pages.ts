@@ -13,6 +13,8 @@ export const PlanWizardPage = lazy(() =>
 );
 export const ReferralPage = lazy(() => import("@pages/referral/ReferralPage").then((m) => ({ default: m.ReferralPage })));
 export const PartnerPage = lazy(() => import("@pages/partner/PartnerPage").then((m) => ({ default: m.PartnerPage })));
+export const GiftPage = lazy(() => import("@pages/gift/GiftPage").then((m) => ({ default: m.GiftPage })));
+export const GiftClaimPage = lazy(() => import("@pages/gift/GiftClaimPage").then((m) => ({ default: m.GiftClaimPage })));
 export const InvitedPage = lazy(() => import("@pages/referral/InvitedPage").then((m) => ({ default: m.InvitedPage })));
 export const ProfilePage = lazy(() => import("@pages/profile/ProfilePage").then((m) => ({ default: m.ProfilePage })));
 export const PaymentsPage = lazy(() => import("@pages/payments/PaymentsPage").then((m) => ({ default: m.PaymentsPage })));
