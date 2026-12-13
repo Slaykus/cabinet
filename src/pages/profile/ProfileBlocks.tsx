@@ -1,6 +1,7 @@
 import {
   ChevronRight,
   FileText,
+  KeyRound,
   Languages,
   MonitorX,
   ReceiptText,
@@ -39,6 +40,8 @@ export interface ProfileActions {
   /** the support dialog, points are exchanged there; undefined without a support contact */
   onWithdraw?: () => void;
   onLanguage: () => void;
+  /** change the sign-in password; undefined when password sign-in is off */
+  onPasswordChange?: () => void;
   /** ends every session but this one */
   onSignOutOthers: () => void;
   languageName: string;
@@ -164,6 +167,18 @@ export function ProfileBlocks({ me, actions, linkError }: { me: Me; actions: Pro
           </EventList>
           {/* the panel's Sessions, set off from the accounts by a line, as its SectionRows divided */}
           <EventList className="mt-2 border-t border-white/[0.08] pt-2">
+            {actions.onPasswordChange && (
+              <EventRow
+                icon={<IconCircle icon={KeyRound} />}
+                title={t("profile.passwordRow")}
+                caption={t("profile.passwordRowCaption")}
+                aside={
+                  <Button variant="secondary" size="sm" onClick={actions.onPasswordChange}>
+                    {t("profile.changePassword")}
+                  </Button>
+                }
+              />
+            )}
             <EventRow
               icon={<IconCircle icon={MonitorX} />}
               title={t("signOut.sessionsTitle")}

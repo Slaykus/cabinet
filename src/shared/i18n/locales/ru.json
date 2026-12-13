@@ -763,6 +763,11 @@
     "account": "Аккаунт",
     "language": "Язык",
     "languageTitle": "Язык интерфейса",
+    "changePassword": "Сменить пароль",
+    "passwordChanged": "Пароль изменён",
+    "currentPassword": "Текущий пароль",
+    "passwordRow": "Пароль",
+    "passwordRowCaption": "Вход по паролю в кабинет",
     "languages": {
       "ru": "Русский",
       "en": "Английский"

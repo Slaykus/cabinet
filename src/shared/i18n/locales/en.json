@@ -709,6 +709,11 @@
     "account": "Account",
     "language": "Language",
     "languageTitle": "Interface language",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed",
+    "currentPassword": "Current password",
+    "passwordRow": "Password",
+    "passwordRowCaption": "Password sign-in to the cabinet",
     "languages": {
       "ru": "Russian",
       "en": "English"
