@@ -8,6 +8,7 @@ import type { ShaderColors } from "@shared/lib/shaderPalette";
 
 interface AppearanceSettings {
   brand_name: string | null;
+  tagline?: string | null;
   primary_color: string | null;
   shader_base: string | null;
   shader_tones: (string | null)[] | null;
@@ -21,6 +22,7 @@ interface AppearanceSettings {
 
 export interface Appearance {
   brandName: string | null;
+  tagline: string | null;
   primaryColor: string | null;
   shaderColors: ShaderColors;
   shaderEnabled: boolean;
@@ -37,6 +39,7 @@ function imageUrl(kind: "logo" | "favicon", updatedAt: number): string {
 export function toAppearance(settings: AppearanceSettings, updatedAt: number): Appearance {
   return {
     brandName: settings.brand_name,
+    tagline: settings.tagline ?? null,
     primaryColor: settings.primary_color,
     shaderColors: { base: settings.shader_base, tones: settings.shader_tones },
     shaderEnabled: settings.shader_enabled,
@@ -80,4 +83,9 @@ export function useAppearanceQuery() {
 export function useBrandName(): string {
   const { t } = useTranslation();
   return useAppearanceQuery().data?.brandName ?? t("app.name");
+}
+
+/** The editable login-hero slogan (dashboard → Web cabinet → appearance → tagline). */
+export function useTagline(): string | null {
+  return useAppearanceQuery().data?.tagline ?? null;
 }

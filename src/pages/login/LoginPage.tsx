@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { BrandMark } from "@entities/appearance/BrandMark";
+import { useBrandName, useTagline } from "@entities/appearance/api";
 import { useShownLegalLocale } from "@entities/legal/api";
 import { LegalNotice } from "@entities/legal/LegalNotice";
 import { authApi, completeLogin, useAuthMethodsQuery } from "@features/auth/api";
@@ -134,16 +134,18 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
 
 export function LoginPage() {
   const { t } = useTranslation();
+  const brand = useBrandName();
+  const tagline = useTagline();
   const heading = (
     <div className="mb-2">
-      <h1 className="text-xl font-bold tracking-tight">{t("auth.title")}</h1>
+      <h1 className="text-3xl font-bold tracking-tight">{brand}</h1>
+      {tagline && <p className="mt-2 text-base font-medium text-primary">{tagline}</p>}
       <p className="mt-2.5 text-sm text-muted-foreground">{t("auth.subtitle")}</p>
       {wasSessionExpired() && <p className="mt-2 text-xs text-muted-foreground">{t("auth.sessionExpired")}</p>}
     </div>
   );
   return (
     <FullScreen>
-      <BrandMark className="size-14 text-primary" />
       {isMiniApp() ? <MiniAppLogin heading={heading} /> : <BrowserLogin heading={heading} />}
     </FullScreen>
   );

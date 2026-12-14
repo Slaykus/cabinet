@@ -20,14 +20,14 @@ export function isSupportedLanguage(value: string | null): value is SupportedLan
 function detectInitialLanguage(): SupportedLanguage {
   const stored = readStorage(STORAGE_KEY);
   if (isSupportedLanguage(stored)) return stored;
-  const browserLanguage = navigator.language.slice(0, 2);
-  return isSupportedLanguage(browserLanguage) ? browserLanguage : "en";
+  // the service is RU-first: default to Russian unless the reader chose otherwise
+  return "ru";
 }
 
 void i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, ru: { translation: ru } },
   lng: detectInitialLanguage(),
-  fallbackLng: "en",
+  fallbackLng: "ru",
   interpolation: { escapeValue: false },
 });
 
