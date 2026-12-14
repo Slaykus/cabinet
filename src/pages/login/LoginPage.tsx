@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BrandMark } from "@entities/appearance/BrandMark";
@@ -55,6 +55,7 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
     );
   }
   const { oauth, email, telegram_deeplink, telegram_webapp, bot_username, captcha, password } = methods.data;
+  const [mode, setMode] = useState<"password" | "email">("password");
   // no way in: no title inviting to sign in, only the lines saying so
   if (!oauth.length && !email && !telegram_deeplink && !password) {
     // Mini App only: the bot is the way in
@@ -93,14 +94,38 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
           {telegram_deeplink && <TelegramBotLogin />}
         </div>
       )}
-      {(oauth.length > 0 || telegram_deeplink) && email && (
+      {(oauth.length > 0 || telegram_deeplink) && (email || password) && (
         <LabeledDivider className="w-full">{t("auth.or")}</LabeledDivider>
       )}
-      {email && <EmailLogin captcha={captcha ?? null} />}
-      {password && (oauth.length > 0 || telegram_deeplink || email) && (
-        <LabeledDivider className="w-full">{t("auth.or")}</LabeledDivider>
+      {email && password && (
+        <div className="bg-surface flex w-full gap-1 rounded-full p-1">
+          <button
+            type="button"
+            onClick={() => setMode("password")}
+            className={`flex-1 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+              mode === "password" ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+            }`}
+          >
+            {t("auth.modePassword")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("email")}
+            className={`flex-1 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+              mode === "email" ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+            }`}
+          >
+            {t("auth.modeEmail")}
+          </button>
+        </div>
       )}
-      {password && <PasswordLogin />}
+      {mode === "password" && password ? (
+        <PasswordLogin />
+      ) : email ? (
+        <EmailLogin captcha={captcha ?? null} />
+      ) : password ? (
+        <PasswordLogin />
+      ) : null}
       {/* what signing in accepts: under the ways in, gone with them */}
       <LegalNotice kinds={["USER_AGREEMENT", "PRIVACY_POLICY"]} message="loginNotice" />
     </>

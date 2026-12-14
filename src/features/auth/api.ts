@@ -102,9 +102,9 @@ export const authApi = {
       password,
       ...withLegal(legal),
     }),
-  password: (email: string, password: string, legal?: string) =>
+  password: (login: string, password: string, legal?: string) =>
     apiPost<AccessToken, object>("/auth/password", {
-      email,
+      login,
       password,
       ...withLegal(legal),
     }),

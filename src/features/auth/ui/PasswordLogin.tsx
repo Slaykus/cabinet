@@ -15,21 +15,22 @@ export function PasswordLogin() {
   const { t } = useTranslation();
   const legal = useShownLegalLocale();
   const [step, setStep] = useState<Step>("signin");
-  const [email, setEmail] = useState("");
+  // legacy web accounts registered with an invented login (no email): accept either
+  const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
   const signin = useMutation({
-    mutationFn: () => authApi.password(email.trim(), password, legal),
+    mutationFn: () => authApi.password(login.trim(), password, legal),
     onSuccess: completeLogin,
   });
   const forgot = useMutation({
-    mutationFn: () => authApi.passwordForgot(email.trim()),
+    mutationFn: () => authApi.passwordForgot(login.trim()),
     onSuccess: () => setStep("reset"),
   });
   const reset = useMutation({
-    mutationFn: () => authApi.passwordReset(email.trim(), code.trim(), newPassword),
+    mutationFn: () => authApi.passwordReset(login.trim(), code.trim(), newPassword),
     onSuccess: () => {
       setStep("signin");
       setPassword("");
@@ -51,12 +52,12 @@ export function PasswordLogin() {
   return (
     <form onSubmit={onSubmit} className="flex w-full flex-col gap-2">
       <Input
-        type="email"
+        type="text"
         required
-        autoComplete="email"
-        placeholder={t("auth.emailPlaceholder")}
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        autoComplete="username"
+        placeholder={t("auth.loginPlaceholder")}
+        value={login}
+        onChange={(e) => setLogin(e.target.value)}
         className="w-full"
       />
       {step === "signin" && (
@@ -98,7 +99,7 @@ export function PasswordLogin() {
             ? t("auth.sendResetCode")
             : t("auth.resetPassword")}
       </Button>
-      {step === "signin" && (
+      {step === "signin" ? (
         <button
           type="button"
           className="text-sm text-muted-foreground underline-offset-2 hover:underline"
@@ -106,15 +107,17 @@ export function PasswordLogin() {
         >
           {t("auth.forgotPassword")}
         </button>
-      )}
-      {step !== "signin" && (
-        <button
-          type="button"
-          className="text-sm text-muted-foreground underline-offset-2 hover:underline"
-          onClick={() => setStep("signin")}
-        >
-          {t("auth.backToSignIn")}
-        </button>
+      ) : (
+        <>
+          <p className="text-xs text-muted-foreground">{t("auth.forgotHint")}</p>
+          <button
+            type="button"
+            className="text-sm text-muted-foreground underline-offset-2 hover:underline"
+            onClick={() => setStep("signin")}
+          >
+            {t("auth.backToSignIn")}
+          </button>
+        </>
       )}
       {error && <FormError>{getErrorMessage(error, t("errors.generic"))}</FormError>}
     </form>
