@@ -44,6 +44,7 @@ function MiniAppLogin({ heading }: { heading: ReactNode }) {
 function BrowserLogin({ heading }: { heading: ReactNode }) {
   const { t } = useTranslation();
   const methods = useAuthMethodsQuery();
+  const [mode, setMode] = useState<"password" | "email">("password");
 
   if (methods.isPending) return <Spinner size="card" />;
   if (methods.isError && !methods.data) {
@@ -55,7 +56,6 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
     );
   }
   const { oauth, email, telegram_deeplink, telegram_webapp, bot_username, captcha, password } = methods.data;
-  const [mode, setMode] = useState<"password" | "email">("password");
   // no way in: no title inviting to sign in, only the lines saying so
   if (!oauth.length && !email && !telegram_deeplink && !password) {
     // Mini App only: the bot is the way in
