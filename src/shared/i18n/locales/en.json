@@ -624,7 +624,12 @@
     "save": "Save",
     "saved": "Saved",
     "empty": "Nothing yet",
-    "belowMin": "Available amount is below the minimum payout"
+    "belowMin": "Available amount is below the minimum payout",
+    "links": "My links",
+    "linksEmpty": "No links yet — create one per placement",
+    "linkStats": "{{signups}} clicks · {{trials}} trial · {{paid}} paid",
+    "linkNamePlaceholder": "Name (e.g. channel / placement)",
+    "linkCreate": "Create"
   },
   "referral": {
     "title": "Invite friends",

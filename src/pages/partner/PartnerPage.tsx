@@ -1,14 +1,20 @@
-import { Handshake } from "lucide-react";
+import { Handshake, Link2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
+  useCreatePartnerLink,
+  usePartnerLinksQuery,
   usePartnerOverview,
   useRequestPayout,
   useUpdatePayoutDetails,
 } from "@entities/partner/api";
 import { getErrorMessage } from "@shared/api/http";
+import { Button } from "@shared/ui/Button";
+import { CopyLinkField } from "@shared/ui/CopyLinkField";
 import { ErrorCard } from "@shared/ui/ErrorCard";
+import { FormError } from "@shared/ui/FormError";
+import { Input } from "@shared/ui/Input";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { PageHeader } from "@widgets/page-header/PageHeader";
 
@@ -127,8 +133,55 @@ export function PartnerPage() {
             />
           ))}
         </Section>
+        <LinksCard />
       </div>
     </>
+  );
+}
+
+function LinksCard() {
+  const { t } = useTranslation();
+  const links = usePartnerLinksQuery(true);
+  const create = useCreatePartnerLink();
+  const [name, setName] = useState("");
+
+  const submit = () => {
+    const value = name.trim();
+    if (!value || create.isPending) return;
+    create.mutate(value, { onSuccess: () => setName("") });
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      <h2 className="flex items-center gap-2 font-medium">
+        <Link2 size={16} /> {t("partner.links")}
+      </h2>
+      {links.data?.length === 0 && <p className="text-muted-foreground text-sm">{t("partner.linksEmpty")}</p>}
+      {links.data?.map((l) => (
+        <div key={l.id} className="bg-surface flex flex-col gap-1 rounded-2xl p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-sm font-semibold">{l.name}</span>
+            <span className="text-muted-foreground shrink-0 text-xs">
+              {t("partner.linkStats", { signups: l.signups, trials: l.trials, paid: l.paid })}
+            </span>
+          </div>
+          <CopyLinkField url={`${window.location.origin}/?ad=${l.code}`} />
+        </div>
+      ))}
+      <div className="flex gap-2">
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && submit()}
+          placeholder={t("partner.linkNamePlaceholder")}
+          className="flex-1"
+        />
+        <Button variant="glassAccent" disabled={create.isPending || !name.trim()} onClick={submit}>
+          {t("partner.linkCreate")}
+        </Button>
+      </div>
+      {create.isError && <FormError>{getErrorMessage(create.error, t("partner.linkCreate"))}</FormError>}
+    </div>
   );
 }
 

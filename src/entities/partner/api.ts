@@ -76,3 +76,30 @@ export function useUpdatePayoutDetails() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["partner", "me"] }),
   });
 }
+
+export interface PartnerLink {
+  id: number;
+  code: string;
+  name: string;
+  is_active: boolean;
+  signups: number;
+  trials: number;
+  paid: number;
+}
+
+export function usePartnerLinksQuery(enabled: boolean) {
+  return useQuery({
+    queryKey: ["partner", "links"],
+    queryFn: ({ signal }) => apiGet<PartnerLink[]>("/partners/me/links", signal),
+    enabled,
+    retry: false,
+  });
+}
+
+export function useCreatePartnerLink() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (name: string) => apiPost<PartnerLink, { name: string }>("/partners/me/links", { name }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["partner", "links"] }),
+  });
+}
