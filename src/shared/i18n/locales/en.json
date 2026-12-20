@@ -588,6 +588,11 @@
     "addTraffic": "+{{count}} GB traffic",
     "resetTraffic": "Reset traffic"
   },
+  "login": {
+    "chipBanks": "Banks open",
+    "chipMarket": "Marketplaces work",
+    "chipTaxi": "Taxis arrive"
+  },
   "wl": {
     "title": "Whitelist bypass",
     "leftOf": "{{left}} of {{limit}}",

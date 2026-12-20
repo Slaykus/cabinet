@@ -624,6 +624,11 @@
     "addTraffic": "+{{count}} ГБ трафика",
     "resetTraffic": "Сбросить трафик"
   },
+  "login": {
+    "chipBanks": "Банки открываются",
+    "chipMarket": "Маркетплейсы работают",
+    "chipTaxi": "Такси вызывается"
+  },
   "wl": {
     "title": "Обход белых списков",
     "leftOf": "{{left}} из {{limit}}",

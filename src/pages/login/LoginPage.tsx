@@ -2,8 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useBrandName, useTagline } from "@entities/appearance/api";
-import { BrandMark } from "@entities/appearance/BrandMark";
+import { useTagline } from "@entities/appearance/api";
 import { useShownLegalLocale } from "@entities/legal/api";
 import { LegalNotice } from "@entities/legal/LegalNotice";
 import { authApi, completeLogin, useAuthMethodsQuery } from "@features/auth/api";
@@ -20,6 +19,7 @@ import { FormError } from "@shared/ui/FormError";
 import { Spinner } from "@shared/ui/Spinner";
 import { LabeledDivider } from "@shared/ui/LabeledDivider";
 import { FullScreen } from "@widgets/full-screen/FullScreen";
+import logoOriginal from "@shared/assets/logo-original.png";
 
 // In a Mini App the session normally starts on the splash; this screen shows
 // only after a sign-out or an expired session, with a one-tap way back in.
@@ -135,20 +135,28 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
 
 export function LoginPage() {
   const { t } = useTranslation();
-  const brand = useBrandName();
   const tagline = useTagline();
-  const heading = (
-    <div className="mb-2">
-      <h1 className="text-3xl font-bold tracking-tight">{brand}</h1>
-      {tagline && <p className="mt-2 text-base font-medium text-primary">{tagline}</p>}
-      <p className="mt-2.5 text-sm text-muted-foreground">{t("auth.subtitle")}</p>
-      {wasSessionExpired() && <p className="mt-2 text-xs text-muted-foreground">{t("auth.sessionExpired")}</p>}
-    </div>
-  );
   return (
     <FullScreen>
-      <BrandMark className="size-14 text-primary" />
-      {isMiniApp() ? <MiniAppLogin heading={heading} /> : <BrowserLogin heading={heading} />}
+      <div className="flex w-full flex-col gap-4 rounded-card border border-white/[0.14] bg-white/[0.06] p-6 backdrop-blur-xl backdrop-saturate-150">
+        <img src={logoOriginal} alt={t("app.name")} className="mx-auto h-14 w-auto" />
+        {tagline && <p className="text-center text-sm font-medium text-primary">{tagline}</p>}
+        <div className="flex flex-wrap justify-center gap-1.5">
+          <span className="rounded-full bg-black/[0.22] px-2.5 py-1 text-[11px] text-muted-foreground">
+            {t("login.chipBanks")}
+          </span>
+          <span className="rounded-full bg-black/[0.22] px-2.5 py-1 text-[11px] text-muted-foreground">
+            {t("login.chipMarket")}
+          </span>
+          <span className="rounded-full bg-black/[0.22] px-2.5 py-1 text-[11px] text-muted-foreground">
+            {t("login.chipTaxi")}
+          </span>
+        </div>
+        {wasSessionExpired() && (
+          <p className="text-center text-xs text-muted-foreground">{t("auth.sessionExpired")}</p>
+        )}
+        {isMiniApp() ? <MiniAppLogin heading={null} /> : <BrowserLogin heading={null} />}
+      </div>
     </FullScreen>
   );
 }
