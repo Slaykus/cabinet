@@ -42,7 +42,19 @@ export function AddonDialog({
       {!o ? (
         <Skeleton className="h-24 w-full" />
       ) : o.state !== "OK" ? (
-        <p className="text-sm text-muted-foreground">{t(`devices.offer_${o.state}`)}</p>
+        <p className="text-sm text-muted-foreground">
+          {t(
+            (
+              {
+                NO_SUB: "devices.offer_NO_SUB",
+                UNLIMITED: "devices.offer_UNLIMITED",
+                CEILING: "devices.offer_CEILING",
+                NOTHING_TO_PAY: "devices.offer_NOTHING_TO_PAY",
+                NO_METHODS: "devices.offer_NO_METHODS",
+              } as const
+            )[o.state] ?? "devices.offer_NO_SUB"
+          )}
+        </p>
       ) : (
         <div className="flex flex-col gap-3">
           <div className="bg-surface flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
