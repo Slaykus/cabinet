@@ -3,8 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useWLQuotaQuery } from "@entities/node-quota/api";
 import { formatGb } from "@shared/lib/format";
 
-/** The whitelist-bypass quota, shown separately from the unlimited main traffic so the
- *  reader never mistakes the bypass allowance for their total traffic. */
+const TEXT_TONE = { ok: "text-primary", warning: "text-warning", error: "text-error" };
+const BAR_TONE = { ok: "bg-primary", warning: "bg-warning", error: "bg-error" };
+
+/** The whitelist-bypass allowance, drawn in the card's own type scale (no inset box) so it reads
+ *  as part of the card, separate from the unlimited main traffic below it. */
 export function WLQuota() {
   const { t, i18n } = useTranslation();
   const quota = useWLQuotaQuery();
@@ -12,17 +15,15 @@ export function WLQuota() {
   if (!q || !q.enabled) return null;
 
   const ratio = q.limit_gb > 0 ? Math.min(q.used_gb / q.limit_gb, 1) : 0;
-  const tone = q.is_restricted ? "error" : ratio >= 0.8 ? "warning" : "primary";
-  const text = { error: "text-error", warning: "text-warning", primary: "text-primary" }[tone];
-  const bar = { error: "bg-error", warning: "bg-warning", primary: "bg-primary" }[tone];
+  const tone = q.is_restricted ? "error" : ratio >= 0.8 ? "warning" : "ok";
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-2xl bg-black/[0.22] px-3 py-2.5">
+    <div className="flex flex-col gap-[clamp(6px,1.7cqw,9px)] lg:gap-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <span className="text-[length:clamp(12px,3.35cqw,16px)] font-semibold uppercase tracking-wide text-muted-foreground lg:text-xs">
           {t("wl.title")}
         </span>
-        <span className={`text-sm font-bold ${text}`}>
+        <span className={`shrink-0 text-[length:clamp(15px,4.2cqw,22px)] font-bold tracking-tight lg:text-sm ${TEXT_TONE[tone]}`}>
           {q.is_restricted
             ? t("wl.exhausted")
             : t("wl.leftOf", {
@@ -31,10 +32,12 @@ export function WLQuota() {
               })}
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-black/[0.28]">
-        <div className={`h-full rounded-full ${bar}`} style={{ width: `${(1 - ratio) * 100}%` }} />
+      <div className="h-[clamp(8px,2.2cqw,11px)] overflow-hidden rounded-full bg-black/[0.28] lg:h-2">
+        <div className={`h-full rounded-full ${BAR_TONE[tone]}`} style={{ width: `${(1 - ratio) * 100}%` }} />
       </div>
-      <p className="text-[11px] leading-snug text-muted-foreground">{t("wl.hint")}</p>
+      <div className="text-[length:clamp(11px,3cqw,14px)] leading-snug text-muted-foreground lg:text-xs">
+        {t("wl.hint")}
+      </div>
     </div>
   );
 }
