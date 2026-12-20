@@ -11,6 +11,8 @@ export interface Me {
   role: "USER" | "ADMIN" | "OWNER" | "SYSTEM";
   telegram_id: number | null;
   username: string | null;
+  // the customer has a fork password to change; TG-only accounts have none (absent on older backends)
+  has_password?: boolean;
   language: string;
   created_at: string | null;
   // Decimal string, e.g. "120.00"

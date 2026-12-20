@@ -9,7 +9,6 @@ import { useHasLegalDocuments } from "@entities/legal/api";
 import { useChangeLanguage, useMeQuery, type Me } from "@entities/session/api";
 import { SignOutOthersDialog } from "@features/auth/ui/SignOutOthersDialog";
 import { ChangePasswordDialog } from "@features/auth/ui/ChangePasswordDialog";
-import { useAuthMethodsQuery } from "@features/auth/api";
 import { useSignOutOthersLink } from "@features/auth/ui/use-sign-out-others-link";
 import { MergeDialog } from "@features/link-identity/MergeDialog";
 import { startOAuthLink } from "@features/link-identity/api";
@@ -148,7 +147,6 @@ export function ProfilePage() {
   const [signOutOpen, setSignOutOpen] = useState(false);
   const [othersOpen, setOthersOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
-  const authMethods = useAuthMethodsQuery();
   useSignOutOthersLink(() => setOthersOpen(true));
   const [linkSheet, setLinkSheet] = useState<"email" | "telegram" | null>(null);
   // errors that outlive their sheet: an expired merge offer, the last sign-in method
@@ -229,7 +227,7 @@ export function ProfilePage() {
             onWithdraw: support.available ? support.open : undefined,
             onUnlinkInBrowser: () => setInBrowserOpen(true),
             onLanguage: () => setLanguageOpen(true),
-            onPasswordChange: authMethods.data?.password ? () => setPasswordOpen(true) : undefined,
+            onPasswordChange: me.data?.has_password ? () => setPasswordOpen(true) : undefined,
             onSignOutOthers: () => setOthersOpen(true),
             languageName: LANGUAGE_NAMES[i18n.language as SupportedLanguage] ?? i18n.language,
           }}
