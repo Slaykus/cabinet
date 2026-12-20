@@ -146,6 +146,7 @@ export function LoginPage() {
   );
   return (
     <FullScreen>
+      <BrandMark className="size-14 text-primary" />
       {isMiniApp() ? <MiniAppLogin heading={heading} /> : <BrowserLogin heading={heading} />}
     </FullScreen>
   );
