@@ -16,7 +16,6 @@ import {
   inGrace,
   isSwitchedOff,
   isUnlimited,
-  subscriptionNumber,
   timeLeft,
   trafficAlert,
   trafficOut,
@@ -25,6 +24,7 @@ import {
 import { formatBytes, formatDate, formatGb, GB } from "@shared/lib/format";
 import { isMiniApp, openExternal } from "@shared/telegram";
 import { Ripple } from "@shared/ui/Ripple";
+import { WLQuota } from "@widgets/subscription-cards/WLQuota";
 
 // a card needing attention (cardAlert) says so with its texts and the strip; only a selected card that's fine gets a
 // long primary arc running slowly round it (.glow, a still contour with reduced motion)
@@ -138,10 +138,11 @@ export function SubscriptionCard({ sub: given, devicesUsed, compact, noticeApart
               />
               <span className="truncate">{sub.plan_name}</span>
             </div>
-            <span className="shrink-0 font-mono text-[length:clamp(12px,3.35cqw,16px)] tracking-[0.12em] text-muted-foreground lg:text-xs">
-              {subscriptionNumber(sub.id)}
-            </span>
           </div>
+
+          {/* the bypass-node quota sits in the room under the header, separate from the unlimited
+              main traffic below, so the two are never read as one limit */}
+          {!compact && <WLQuota />}
 
           {/* what's left of the traffic, large; the bar shrinks as it's used. With the pills under it, at the foot: a card
               stretched to the slider's height gets the room under its header. The lone desktop card (over 400px, beside

@@ -324,7 +324,7 @@
     "limitReached": "Subscription limit reached",
     "trafficUsed": "{{value}} used",
     "trafficLeftOf": "left of {{limit}}",
-    "trafficUnlimited": "unlimited traffic",
+    "trafficUnlimited": "unlimited on main nodes",
     "trafficLimit": "traffic limit",
     "notice": {
       "deleted": "Subscription deleted",
@@ -587,6 +587,12 @@
     "addDevices": "+{{count}} devices",
     "addTraffic": "+{{count}} GB traffic",
     "resetTraffic": "Reset traffic"
+  },
+  "wl": {
+    "title": "Whitelist bypass",
+    "leftOf": "{{left}} of {{limit}}",
+    "exhausted": "quota exhausted",
+    "hint": "Separate allowance for bypass nodes only; main traffic is unlimited."
   },
   "gift": {
     "plan": "Plan",

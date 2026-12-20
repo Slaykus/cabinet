@@ -324,7 +324,7 @@
     "limitReached": "Достигнут лимит подписок",
     "trafficUsed": "израсходовано {{value}}",
     "trafficLeftOf": "осталось из {{limit}}",
-    "trafficUnlimited": "безлимитный трафик",
+    "trafficUnlimited": "безлимит на основных нодах",
     "trafficLimit": "лимит трафика",
     "notice": {
       "deleted": "Подписка удалена",
@@ -623,6 +623,12 @@
     "addDevices": "+{{count}} устройств",
     "addTraffic": "+{{count}} ГБ трафика",
     "resetTraffic": "Сбросить трафик"
+  },
+  "wl": {
+    "title": "Обход белых списков",
+    "leftOf": "{{left}} из {{limit}}",
+    "exhausted": "квота исчерпана",
+    "hint": "Отдельная квота только для нод обхода; основной трафик — безлимит."
   },
   "gift": {
     "plan": "Тариф",
