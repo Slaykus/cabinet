@@ -31,7 +31,11 @@ export function maxDiscount(me: Me): number {
 
 /** The shop requires an email and this customer has none; staff link theirs in the dashboard, the cabinet refuses them. */
 export function lacksRequiredEmail(emailRequired: boolean | undefined, me: Me | undefined): boolean {
-  return Boolean(emailRequired && me && me.role === "USER" && !me.email && !me.is_review_account);
+  // only customers without a Telegram link (legacy password / oauth-only): TG users recover via
+  // the bot, so the email gate targets the password-only accounts that have no recovery channel
+  return Boolean(
+    emailRequired && me && me.role === "USER" && !me.email && !me.telegram_id && !me.is_review_account
+  );
 }
 
 export function useMeQuery() {
