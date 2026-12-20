@@ -11,6 +11,7 @@ import { PasswordLogin } from "@features/auth/ui/PasswordLogin";
 import { TelegramBotLogin } from "@features/auth/ui/TelegramBotLogin";
 import { getErrorMessage } from "@shared/api/http";
 import { wasSessionExpired } from "@shared/api/tokens";
+import { readAttribution } from "@shared/lib/attribution";
 import { getInitDataRaw, isMiniApp, openExternal } from "@shared/telegram";
 import { Button } from "@shared/ui/Button";
 import { ErrorCard } from "@shared/ui/ErrorCard";
@@ -134,9 +135,16 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
 
 export function LoginPage() {
   const { t } = useTranslation();
+  const invitedBy = readAttribution().ref;
   return (
     <FullScreen>
       <div className="flex w-full flex-col gap-4 rounded-card border border-white/[0.14] bg-white/[0.06] p-6 backdrop-blur-xl backdrop-saturate-150">
+        {invitedBy && (
+          <div className="border-primary/40 bg-primary/10 flex flex-col gap-1 rounded-2xl border px-4 py-3 text-center">
+            <span className="text-primary text-sm font-semibold">{t("login.invitedTitle")}</span>
+            <span className="text-muted-foreground text-xs">{t("login.invitedHint")}</span>
+          </div>
+        )}
         <img src={logoOriginal} alt={t("app.name")} className="mx-auto h-14 w-auto" />
         {wasSessionExpired() && (
           <p className="text-center text-xs text-muted-foreground">{t("auth.sessionExpired")}</p>

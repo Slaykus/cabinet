@@ -185,7 +185,7 @@ export function SubscriptionCard({ sub: given, devicesUsed, compact, noticeApart
           {/* on a card wider than 358px the gap grows faster than the rest (15% of the extra width), lifting the traffic
               into the room a taller card leaves under its header */}
           <div
-            className={`@container/row flex gap-2 ${compact ? "" : "mt-[clamp(4px,calc(4px_+_(100cqw_-_358px)_*_0.15),40px)] lg:mt-1"}`}
+            className={`@container/row flex gap-2 @max-[359px]/row:flex-col ${compact ? "" : "mt-[clamp(4px,calc(4px_+_(100cqw_-_358px)_*_0.15),40px)] lg:mt-1"}`}
           >
             <Pill
               icon={Clock}
@@ -346,7 +346,7 @@ function Pill({
     >
       <Icon className="size-[clamp(14px,4.35cqw,19px)] shrink-0 text-muted-foreground lg:size-3.5 @min-[290px]/row:hidden" />
       <span className="hidden truncate text-muted-foreground @min-[290px]/row:block">{label}</span>
-      <span className={`shrink-0 font-bold ${tone}`}>{abbreviated && short ? short : value}</span>
+      <span className={`min-w-0 truncate font-bold ${tone}`}>{abbreviated && short ? short : value}</span>
     </span>
   );
 }

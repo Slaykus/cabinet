@@ -597,6 +597,8 @@
     "resetTraffic": "Reset traffic"
   },
   "login": {
+    "invitedTitle": "You've been invited to RainVPN",
+    "invitedHint": "Sign up via your friend's link — you both get bonus days.",
     "chipBanks": "Banks open",
     "chipMarket": "Marketplaces work",
     "chipTaxi": "Taxis arrive"

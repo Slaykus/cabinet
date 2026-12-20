@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 
 import { authApi, completeLogin } from "@features/auth/api";
 import { readBotSignInToken, takeBotLegal } from "@features/auth/bot-signin-token";
-import { getErrorMessage } from "@shared/api/http";
+import { cookieRefresh, getErrorMessage } from "@shared/api/http";
 import { getAccessToken } from "@shared/api/tokens";
 import { INTRO_STATE } from "@shared/lib/intro";
 import { Spinner } from "@shared/ui/Spinner";
@@ -42,6 +42,19 @@ export function BotSignInPage() {
     void navigate("/login/bot", { replace: true });
     if (token) mutate(token);
   }, [token, mutate, navigate]);
+
+  // Fallback: the polling tab may have already spent the single-use token and signed in,
+  // leaving a refresh cookie this tab can use. Recover the session instead of stranding here.
+  useEffect(() => {
+    if (!exchange.isError) return;
+    let alive = true;
+    void cookieRefresh().then((result) => {
+      if (alive && result === "ok") navigate("/", { replace: true });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [exchange.isError, navigate]);
 
   if (token && !exchange.isError) {
     return (
