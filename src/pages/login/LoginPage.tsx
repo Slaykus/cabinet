@@ -2,7 +2,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useTagline } from "@entities/appearance/api";
 import { useShownLegalLocale } from "@entities/legal/api";
 import { LegalNotice } from "@entities/legal/LegalNotice";
 import { authApi, completeLogin, useAuthMethodsQuery } from "@features/auth/api";
@@ -135,23 +134,10 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
 
 export function LoginPage() {
   const { t } = useTranslation();
-  const tagline = useTagline();
   return (
     <FullScreen>
       <div className="flex w-full flex-col gap-4 rounded-card border border-white/[0.14] bg-white/[0.06] p-6 backdrop-blur-xl backdrop-saturate-150">
         <img src={logoOriginal} alt={t("app.name")} className="mx-auto h-14 w-auto" />
-        {tagline && <p className="text-center text-sm font-medium text-primary">{tagline}</p>}
-        <div className="flex flex-wrap justify-center gap-1.5">
-          <span className="rounded-full bg-black/[0.22] px-2.5 py-1 text-[11px] text-muted-foreground">
-            {t("login.chipBanks")}
-          </span>
-          <span className="rounded-full bg-black/[0.22] px-2.5 py-1 text-[11px] text-muted-foreground">
-            {t("login.chipMarket")}
-          </span>
-          <span className="rounded-full bg-black/[0.22] px-2.5 py-1 text-[11px] text-muted-foreground">
-            {t("login.chipTaxi")}
-          </span>
-        </div>
         {wasSessionExpired() && (
           <p className="text-center text-xs text-muted-foreground">{t("auth.sessionExpired")}</p>
         )}
