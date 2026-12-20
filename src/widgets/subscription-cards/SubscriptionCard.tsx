@@ -88,13 +88,15 @@ interface SubscriptionCardProps {
   selected?: boolean;
   /** actions at the card's foot, under the pills */
   children?: ReactNode;
+  /** fill a stretched slider slide (multi-card row); off: height is the content's, a fixed aspect is only a minimum */
+  fill?: boolean;
 }
 
 /**
  * A subscription styled as a bank card; a strip at its foot says what's wrong, if anything. Its height is its
  * content's, so the strip never needs room carved out of a fixed shape.
  */
-export function SubscriptionCard({ sub: given, devicesUsed, compact, noticeApart, selected, children }: SubscriptionCardProps) {
+export function SubscriptionCard({ sub: given, devicesUsed, compact, noticeApart, selected, children, fill }: SubscriptionCardProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   // fixed per mount: the day count needn't tick while the page is open
@@ -117,11 +119,13 @@ export function SubscriptionCard({ sub: given, devicesUsed, compact, noticeApart
 
   // the edge is drawn round a wrapper: the card itself clips to its corners. Below lg the card's contents grow with its
   // width (cqw), from a 358px card (a 390px phone) on, so a wide phone's taller card isn't left half empty; the clamps'
-  // minimums are the sizes it had, and lg puts them back for the three-across desktop row
+  // minimums are the sizes it had, and lg puts them back for the three-across desktop row.
+  // height is the content's (no h-full): a fixed aspect on the slider button is a MINIMUM, and a tall card (WL quota
+  // block, stacked pills on a narrow phone) grows past it instead of being clipped by overflow-hidden
   return (
-    <div className={`@container/card relative h-full w-full rounded-subscription ${selected && !alert ? SELECTED_EDGE : ""}`}>
+    <div className={`@container/card relative w-full rounded-subscription ${fill ? "h-full" : ""} ${selected && !alert ? SELECTED_EDGE : ""}`}>
       <div
-        className={`relative flex h-full w-full flex-col overflow-hidden rounded-subscription border border-white/[0.14] bg-white/[0.06] backdrop-blur-xl backdrop-saturate-150 ${
+        className={`relative flex w-full flex-col overflow-hidden rounded-subscription border border-white/[0.14] bg-white/[0.06] backdrop-blur-xl backdrop-saturate-150 ${fill ? "h-full" : ""} ${
           inactive ? "text-muted-foreground" : "text-foreground"
         }`}
       >

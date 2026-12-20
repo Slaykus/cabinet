@@ -30,10 +30,12 @@ function SlideCard({
   sub,
   noticeApart,
   selected,
+  fill,
 }: {
   sub: OwnSubscription;
   noticeApart?: boolean;
   selected?: boolean;
+  fill?: boolean;
 }) {
   const devices = useDevicesQuery(sub.id);
   return (
@@ -42,6 +44,7 @@ function SlideCard({
       devicesUsed={devices.data?.total}
       noticeApart={noticeApart}
       selected={selected}
+      fill={fill}
     />
   );
 }
@@ -173,12 +176,13 @@ export function CardsSlider({
                   setVisible(index);
                   if (trackRef.current) scrollToSlide(trackRef.current, index, reduced ? "auto" : "smooth");
                 }}
-                // alone, the card takes the "buy" slide's height itself
-                className={`relative block ${single ? CARD_ASPECT_SHORT : "h-full"} w-full rounded-subscription text-left transition-opacity ${
+                // alone, the card's height is its content's (the WL quota block + stacked pills can exceed a bank card's
+                // aspect); a fixed aspect here would clip or overlap the next block, so only a minimum is kept
+                className={`relative block ${single ? "min-h-[216px]" : "h-full"} w-full rounded-subscription text-left transition-opacity ${
                   sub.id === selectedId ? "" : "opacity-55 hover:opacity-90"
                 }`}
               >
-                <SlideCard sub={sub} noticeApart selected={sub.id === selectedId} />
+                <SlideCard sub={sub} noticeApart selected={sub.id === selectedId} fill={!single} />
                 <Ripple />
               </button>
             </div>
