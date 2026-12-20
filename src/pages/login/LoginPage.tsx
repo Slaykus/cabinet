@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useBrandName, useTagline } from "@entities/appearance/api";
+import { BrandMark } from "@entities/appearance/BrandMark";
 import { useShownLegalLocale } from "@entities/legal/api";
 import { LegalNotice } from "@entities/legal/LegalNotice";
 import { authApi, completeLogin, useAuthMethodsQuery } from "@features/auth/api";
