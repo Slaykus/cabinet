@@ -269,7 +269,7 @@ export function PurchasePage() {
           changing &&
           // with a strict one-subscription policy the "limit" alarm is redundant: changing or
           // renewing the current plan is the normal path, not an exception
-          settings.data.max_active_subscriptions !== 1 && (
+          settings.data?.max_active_subscriptions !== 1 && (
             // the current plan can't be picked here, so renewing it gets its own way out
             <WarningBanner title={t("purchase.limitTitle")} hint={t("purchase.limitChangeHint")}>
               {renewable(changing) && (
