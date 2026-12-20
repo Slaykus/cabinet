@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
-import { useAddonsQuery } from "@entities/addon/api";
+import { useDeviceAddonOfferQuery } from "@entities/addon/api";
 import { useCabinetSettingsQuery } from "@entities/shop/api";
 import {
   useDeleteAllDevices,
@@ -61,7 +61,7 @@ export function DevicesCard({ subscription, canConnect }: { subscription: OwnSub
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [opened, setOpened] = useState<Device | null>(null);
   const [addonOpen, setAddonOpen] = useState(false);
-  const addons = useAddonsQuery();
+  const addonOffer = useDeviceAddonOfferQuery(subscription.id);
   // the cooldown is checked against the mount time, the button wakes once the card mounts again
   const [now] = useState(Date.now);
 
@@ -106,7 +106,7 @@ export function DevicesCard({ subscription, canConnect }: { subscription: OwnSub
             : t("home.devicesTitle", { used: items.length, limit: maxDevices })}
         </h3>
         <div className="flex shrink-0 items-center gap-2">
-          {(addons.data?.items.length ?? 0) > 0 && (
+          {addonOffer.data?.state === "OK" && (
             <Button variant="glass" onClick={() => setAddonOpen(true)}>
               <ShoppingCart className="size-4" />
               {t("devices.buyShort")}
