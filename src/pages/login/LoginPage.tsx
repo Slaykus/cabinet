@@ -92,9 +92,9 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
       {(oauth.length > 0 || telegram_deeplink) && (
         <div className="flex w-full flex-col gap-2">
           {oauth.length > 0 && <OAuthButtons providers={oauth} />}
-          {/* the bot relay stays for Mini App / deep links and as a fallback when Telegram OIDC is off;
-              in a browser with OIDC available one Telegram button is enough */}
-          {telegram_deeplink && !oauth.includes("telegram") && <TelegramBotLogin />}
+          {/* the bot relay is the robust path (in-app browsers lose the OIDC binding cookie across
+              redirects); keep it visible alongside OIDC so a working sign-in is always one tap away */}
+          {telegram_deeplink && <TelegramBotLogin />}
         </div>
       )}
       {(oauth.length > 0 || telegram_deeplink) && (email || password) && (
