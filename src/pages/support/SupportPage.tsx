@@ -59,7 +59,7 @@ function Bubble({ m }: { m: ChatMessage }) {
           className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${
             mine
               ? "bg-primary text-primary-foreground rounded-br-md"
-              : "bg-surface text-foreground rounded-bl-md"
+              : "border-white/[0.08] bg-white/[0.06] text-foreground rounded-bl-md border"
           }`}
         >
           {m.file_url ? <Attachment fileUrl={m.file_url} name={fileName(m.text)} /> : m.text}
@@ -124,7 +124,7 @@ export function SupportPage() {
           )}
         </div>
 
-        <div className="flex h-[46vh] min-h-64 flex-col gap-3 overflow-y-auto rounded-2xl bg-canvas/40 p-3">
+        <div className="border-white/[0.08] bg-black/20 flex h-[calc(100dvh-280px)] min-h-64 flex-col gap-3 overflow-y-auto rounded-2xl border p-3 lg:h-[calc(100dvh-210px)]">
           {!messages.data && !messages.isError && (
             <div className="flex flex-col gap-3">
               <Skeleton className="h-12 w-2/3" />
@@ -173,6 +173,13 @@ export function SupportPage() {
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
+            onPaste={(e) => {
+              const file = e.clipboardData?.files?.[0];
+              if (file) {
+                e.preventDefault();
+                onFile(file);
+              }
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();

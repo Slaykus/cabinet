@@ -38,6 +38,8 @@ export interface InviteData {
   invited: number;
   points: string;
   bonusDays: number;
+  /** total EXTRA_DAYS earned from the downline (the old site's "Получено"), not the spendable balance */
+  earnedDays: number;
   /** the downline's size per level, "1" → 5 */
   countsByLevel: Record<string, number>;
   onQr: () => void;
@@ -87,8 +89,8 @@ function BalanceTiles({ data }: { data: InviteData }) {
       {/* with no days, it explains what they are */}
       <ActionTile
         round
-        value={<span className="text-primary">{data.bonusDays}</span>}
-        label={t("profile.bonusDaysCount", { count: data.bonusDays })}
+        value={<span className="text-primary">{data.earnedDays}</span>}
+        label={t("referral.earnedDaysCount", { count: data.earnedDays })}
         onClick={data.onRedeemDays}
       />
     </div>

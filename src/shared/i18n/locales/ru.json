@@ -694,6 +694,7 @@
   },
   "referral": {
     "title": "Приглашайте друзей",
+    "earnedDaysCount": "Получено дней",
     "earnTerms": "Получайте {{terms}}",
     "invitedEmpty": "Пока никого — поделитесь ссылкой",
     "friendN": "Друг {{n}}",

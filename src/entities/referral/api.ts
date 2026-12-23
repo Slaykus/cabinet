@@ -24,6 +24,9 @@ export interface ReferralStats {
   // Decimal string
   points: string;
   bonus_days: number;
+  reward_count: number;
+  // Decimal strings keyed by reward type (EXTRA_DAYS / POINTS / ...), totals earned
+  reward_amounts: Record<string, string>;
   counts_by_level: Record<string, number>;
   program: ReferralProgram;
 }

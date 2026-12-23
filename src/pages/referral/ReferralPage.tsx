@@ -87,6 +87,7 @@ export function ReferralPage() {
             invited,
             points: referral.data.points,
             bonusDays: referral.data.bonus_days,
+            earnedDays: Number(referral.data.reward_amounts?.EXTRA_DAYS ?? 0),
             countsByLevel: counts,
             onQr: () => setSheet("qr"),
             onResetCode: settings.data?.referral_reset_enabled

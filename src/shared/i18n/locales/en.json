@@ -658,6 +658,7 @@
   },
   "referral": {
     "title": "Invite friends",
+    "earnedDaysCount": "Days earned",
     "earnTerms": "Get {{terms}}",
     "invitedEmpty": "Nobody yet — share your link",
     "friendN": "Friend {{n}}",
