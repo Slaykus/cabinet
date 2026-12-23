@@ -99,13 +99,13 @@ export function DevicesCard({ subscription, canConnect }: { subscription: OwnSub
 
   return (
     <Card round>
-      <div className="flex min-h-9 items-center justify-between gap-3">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
           {maxDevices === 0
             ? t("home.devicesTitleUnlimited", { used: items.length })
             : t("home.devicesTitle", { used: items.length, limit: maxDevices })}
         </h3>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {addonOffer.data?.state === "OK" && (
             <Button variant="glass" onClick={() => setAddonOpen(true)}>
               <ShoppingCart className="size-4" />
