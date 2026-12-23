@@ -10,8 +10,14 @@
     "referral": "Invite",
     "partner": "Partners",
     "gift": "Gift",
+    "guides": "Guides",
     "support": "Support",
     "profile": "Profile"
+  },
+  "guides": {
+    "title": "Guides & instructions",
+    "empty": "No published guides yet.",
+    "notFound": "Guide not found."
   },
   "help": {
     "support": "Support",
