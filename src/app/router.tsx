@@ -10,7 +10,6 @@ import {
   GuidesPage,
   InvitedPage,
   LegalPage,
-  LinkBotPage,
   LoginCallbackPage,
   LoginPage,
   NotFoundPage,
@@ -58,14 +57,6 @@ export const router = createBrowserRouter([
         element: (
           <RequireAuth>
             <PaymentResultPage />
-          </RequireAuth>
-        ),
-      },
-      {
-        path: "/link/bot",
-        element: (
-          <RequireAuth>
-            <LinkBotPage />
           </RequireAuth>
         ),
       },

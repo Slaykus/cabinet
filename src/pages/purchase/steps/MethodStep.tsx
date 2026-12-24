@@ -94,7 +94,7 @@ export function MethodStep({
       </h2>
       {methods.data.items.map((m) => {
         const price = prices.find((p) => p.currency === m.currency);
-        const logo = paymentLogo(m.gateway_type, m.method);
+        const logo = m.card?.kind === "BANK_CARD" ? undefined : paymentLogo(m.gateway_type, m.card?.kind ?? m.method);
         const markup = Number(quoteFor(m)?.method_markup_percent ?? 0);
         return (
           <OptionRow
@@ -106,7 +106,7 @@ export function MethodStep({
           >
             <span className="flex min-w-0 items-center gap-3">
               {logo ? (
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06]">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint/[0.06]">
                   <img src={logo} alt="" draggable={false} className="size-[22px] object-contain" />
                 </span>
               ) : (
@@ -128,7 +128,7 @@ export function MethodStep({
                 {markup > 0 && (
                   <span
                     data-method-markup
-                    className="shrink-0 rounded-full bg-white/[0.08] px-2 py-0.5 text-[11px] font-semibold text-muted-foreground"
+                    className="shrink-0 rounded-full bg-tint/[0.08] px-2 py-0.5 text-[11px] font-semibold text-muted-foreground"
                   >
                     {t("purchase.methodMarkup", { percent: formatNumber(markup, i18n.language) })}
                   </span>
@@ -140,8 +140,8 @@ export function MethodStep({
       })}
       {/* a phone: over the page's bottom, as the nav they replace; a desktop: under the rows */}
       <div className="fixed inset-x-0 bottom-0 z-10 mx-auto flex max-w-[560px] flex-col gap-2 px-4 pb-[max(var(--safe-bottom),16px)] lg:static lg:mx-0 lg:mt-3 lg:max-w-none lg:flex-row lg:p-0">
-        {/* the nav's glass, so the rows scrolling under it don't show through */}
-        <div className="rounded-full bg-surface/50 shadow-2xl backdrop-blur-[28px] backdrop-saturate-150 lg:flex-1 lg:shadow-none">
+        {/* the nav's fill, so the rows scrolling under it don't show through */}
+        <div className="rounded-full shadow-2xl max-lg:glass-bar lg:flex-1 lg:bg-surface/50 lg:shadow-none">
           <Button data-back variant="glass" size="lg" onClick={onBack} className="w-full">
             {t("common.back")}
           </Button>

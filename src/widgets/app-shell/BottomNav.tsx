@@ -7,8 +7,7 @@ import { NavLink, useMatch, useResolvedPath } from "react-router";
 import { PILL_SPRING } from "@shared/lib/motion";
 import { useNavItems } from "@widgets/app-shell/nav-items";
 
-// the panel's mobile header bar: the frame's glass, floating over the page
-const GLASS = "border border-glass-border bg-surface/50 shadow-2xl backdrop-blur-[28px] backdrop-saturate-150";
+const GLASS = "border border-glass-border glass-bar shadow-2xl";
 
 // A floating pill: a glass capsule across the screen, 16px off the sides; off the bottom it sits in the iOS
 // home-indicator inset (16px where there is none), as the native floating tab bar, not 16px above it. The slot is
@@ -120,7 +119,7 @@ export function BottomNav({ hidden }: { hidden: boolean }) {
         keyboardOpen || hidden ? "invisible translate-y-full opacity-0" : ""
       }`}
     >
-      {/* the dialogs' glass: dark and heavily blurred, so a bright button scrolling under it can't drown the tabs */}
+      {/* dark and opaque, so a bright button scrolling under it can't drown the tabs */}
       <div ref={barRef} className={`pointer-events-auto relative mx-auto flex w-full max-w-[528px] rounded-full p-1.5 ${GLASS}`}>
         {/* every tab at its natural width with a 12px side padding, the bar's own p-1.5 included */}
         <div ref={probeRef} className="invisible absolute flex w-max p-1.5">

@@ -64,7 +64,7 @@ export function AppShell() {
   const accountLanguage = me?.is_review_account ? undefined : me?.language;
   // the account's language, the bot's too, over this device's guess (a Mac's Telegram reports the system's)
   useEffect(() => {
-    if (isSupportedLanguage(accountLanguage ?? null) && accountLanguage !== i18n.language) {
+    if (isSupportedLanguage(accountLanguage) && accountLanguage !== i18n.language) {
       void i18n.changeLanguage(accountLanguage);
     }
   }, [accountLanguage, i18n]);
@@ -115,7 +115,7 @@ export function AppShell() {
         initial={isIntro ? { opacity: 0, y: 14 } : false}
         animate={leaving ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
         transition={leaving ? { duration: 0.25, ease: "easeIn" } : { delay: 0.1, duration: 0.4, ease: EASE_SOFT }}
-        className="min-w-0 lg:my-3 lg:mr-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-hidden lg:rounded-[32px] lg:border lg:border-glass-border lg:transition-[border-color] lg:duration-150 lg:has-[[data-dialog]]:border-white/[0.04] lg:bg-surface/50 lg:shadow-2xl lg:backdrop-blur-[28px] lg:backdrop-saturate-150">
+        className="min-w-0 lg:my-3 lg:mr-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-hidden lg:rounded-[32px] lg:border lg:border-glass-border lg:transition-[border-color] lg:duration-150 lg:has-[[data-dialog]]:border-tint/[0.04] lg:bg-surface/50 lg:shadow-2xl lg:backdrop-blur-[28px] lg:backdrop-saturate-150">
         {/* the panel's Header: across the frame and outside its scroller on desktop; pages put their title in the
             slot (HeaderSlot), the actions stay; a phone scrolls it away with the page */}
         <header className="mx-auto flex min-h-9 w-full max-w-[560px] min-w-0 items-center gap-3 px-4 pb-5 pt-[calc(var(--safe-top)+16px)] lg:max-w-none lg:shrink-0 lg:p-5">

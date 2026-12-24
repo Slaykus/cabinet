@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useShownLegalLocale } from "@entities/legal/api";
 import { LegalNotice } from "@entities/legal/LegalNotice";
+import { useReferralLinkStatusQuery } from "@entities/referral/api";
 import { authApi, completeLogin, useAuthMethodsQuery } from "@features/auth/api";
 import { EmailLogin } from "@features/auth/ui/EmailLogin";
 import { OAuthButtons } from "@features/auth/ui/OAuthButtons";
@@ -138,6 +139,8 @@ function BrowserLogin({ heading }: { heading: ReactNode }) {
 export function LoginPage() {
   const { t } = useTranslation();
   const invitedBy = readAttribution().ref;
+  // a newcomer on a spent one-time link still signs up, without a referrer: say so before they do
+  const linkStatus = useReferralLinkStatusQuery(invitedBy ?? null);
   return (
     <FullScreen>
       <div className="flex w-full flex-col gap-4 rounded-card border border-white/[0.14] bg-white/[0.06] p-6 backdrop-blur-xl backdrop-saturate-150">
@@ -150,6 +153,9 @@ export function LoginPage() {
         <img src={logoOriginal} alt={t("app.name")} className="mx-auto h-14 w-auto" />
         {wasSessionExpired() && (
           <p className="text-center text-xs text-muted-foreground">{t("auth.sessionExpired")}</p>
+        )}
+        {linkStatus.data?.valid === false && (
+          <p className="text-center text-xs text-warning">{t("auth.deadReferralLink")}</p>
         )}
         {isMiniApp() ? <MiniAppLogin heading={null} /> : <BrowserLogin heading={null} />}
       </div>

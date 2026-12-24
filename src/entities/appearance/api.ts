@@ -6,6 +6,8 @@ import { API_BASE, apiGet } from "@shared/api/http";
 import { readStorage, writeStorage } from "@shared/lib/safe-storage";
 import type { ShaderColors } from "@shared/lib/shaderPalette";
 
+export type BackgroundMode = "ANIMATED" | "STATIC" | "SOLID";
+
 interface AppearanceSettings {
   brand_name: string | null;
   tagline?: string | null;
@@ -13,6 +15,10 @@ interface AppearanceSettings {
   shader_base: string | null;
   shader_tones: (string | null)[] | null;
   shader_enabled: boolean;
+  // absent from a backend older than the background modes and the theme
+  background_mode?: BackgroundMode;
+  theme_colors?: Record<string, string>;
+  custom_css?: string | null;
   // absent from a backend older than the snowfall switches
   snow_enabled?: boolean;
   snow_drifts_enabled?: boolean;
@@ -25,7 +31,10 @@ export interface Appearance {
   tagline: string | null;
   primaryColor: string | null;
   shaderColors: ShaderColors;
-  shaderEnabled: boolean;
+  backgroundMode: BackgroundMode;
+  /** CSS color variables by name without --color-, over styles.css's defaults */
+  themeColors: Record<string, string>;
+  customCss: string;
   snowEnabled: boolean;
   snowDriftsEnabled: boolean;
   logoUrl: string | null;
@@ -42,7 +51,9 @@ export function toAppearance(settings: AppearanceSettings, updatedAt: number): A
     tagline: settings.tagline ?? null,
     primaryColor: settings.primary_color,
     shaderColors: { base: settings.shader_base, tones: settings.shader_tones },
-    shaderEnabled: settings.shader_enabled,
+    backgroundMode: settings.background_mode ?? (settings.shader_enabled ? "ANIMATED" : "STATIC"),
+    themeColors: settings.theme_colors ?? {},
+    customCss: settings.custom_css ?? "",
     snowEnabled: settings.snow_enabled ?? false,
     snowDriftsEnabled: settings.snow_drifts_enabled ?? false,
     logoUrl: settings.has_logo ? imageUrl("logo", updatedAt) : null,
@@ -57,7 +68,10 @@ function storedAppearance(): Appearance | undefined {
   const raw = readStorage(STORAGE_KEY);
   if (!raw) return undefined;
   try {
-    return JSON.parse(raw) as Appearance;
+    const stored = JSON.parse(raw) as Appearance & { shaderEnabled?: boolean };
+    // stored by a cabinet older than the background modes
+    stored.backgroundMode ??= stored.shaderEnabled === false ? "STATIC" : "ANIMATED";
+    return stored;
   } catch {
     return undefined;
   }
